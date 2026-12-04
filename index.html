@@ -1363,33 +1363,54 @@ function startQrScanner() {
   html5QrScanner.start(
     { facingMode: 'environment' },
     { fps: 10, qrbox: { width: 220, height: 220 } },
-    (decodedText) => {
-      try {
-        let parsedTeam = null;
-        if (decodedText.startsWith('W402|')) {
-          const parts = decodedText.split('|');
-          const name = (parts[1] || '').trim();
-          const rawSec = Number(parts[2]);
-          const penRaw = parts[3] || '';
-          if (!name || Number.isNaN(rawSec)) throw new Error('Неверный формат');
-          const penalties = penRaw
-            ? penRaw.split(';').filter(Boolean).map(item => {
-                const idx = item.lastIndexOf(':');
-                const reason = idx > -1 ? item.slice(0, idx) : item;
-                const minutes = idx > -1 ? Number(item.slice(idx + 1)) : 0;
-                return { reason: reason || 'Штраф', minutes: Number.isNaN(minutes) ? 0 : minutes };
-              })
-            : [];
-          parsedTeam = { name, rawSec, penalties };
-        } else {
-          const data = JSON.parse(decodedText);
-          if (!data.t || typeof data.r !== 'number') throw new Error('Неверный формат');
-          parsedTeam = {
-            name: data.t,
-            rawSec: data.r,
-            penalties: Array.isArray(data.p) ? data.p.map(x => ({ reason: x.r, minutes: Number(x.m) })) : []
-          };
-        }
+   (decodedText) => {
+  try {
+    const cleanText = String(decodedText || '').trim();
+    let parsedTeam = null;
+
+    if (cleanText.startsWith('W402|')) {
+      const parts = cleanText.split('|');
+      const name = (parts[1] || '').trim();
+      const rawSec = Number(parts[2]);
+      const penRaw = parts[3] || '';
+      if (!name || Number.isNaN(rawSec)) throw new Error('Неверный формат W402');
+      const penalties = penRaw
+        ? penRaw.split(';').filter(Boolean).map(item => {
+            const idx = item.lastIndexOf(':');
+            const reason = idx > -1 ? item.slice(0, idx).trim() : item.trim();
+            const minutes = idx > -1 ? Number(item.slice(idx + 1)) : 0;
+            return { reason: reason || 'Штраф', minutes: Number.isNaN(minutes) ? 0 : minutes };
+          })
+        : [];
+      parsedTeam = { name, rawSec, penalties };
+    } else {
+      const data = JSON.parse(cleanText);
+      const name = String(data.t || data.team || data.name || '').trim();
+      const rawSec = Number(data.r ?? data.rawSec ?? data.seconds);
+      if (!name || Number.isNaN(rawSec)) throw new Error('Неверный формат JSON');
+      const rawPenalties = Array.isArray(data.p) ? data.p : (Array.isArray(data.penalties) ? data.penalties : []);
+      const penalties = rawPenalties.map(x => ({
+        reason: String(x.r ?? x.reason ?? 'Штраф').trim() || 'Штраф',
+        minutes: Number(x.m ?? x.minutes ?? 0) || 0
+      }));
+      parsedTeam = { name, rawSec, penalties };
+    }
+
+    const teams = getAdminTeams();
+    teams.push({
+      id: String(Date.now()),
+      name: parsedTeam.name,
+      rawSec: parsedTeam.rawSec,
+      penalties: parsedTeam.penalties
+    });
+    saveAdminTeams(teams);
+    stopQrScanner();
+    renderAdmin();
+    alert(`Команда «${parsedTeam.name}» добавлена в таблицу!`);
+  } catch (e) {
+    alert(`QR-код не распознан как результат WAY402: ${cleanText || decodedText}`);
+  }
+}
 
         const teams = getAdminTeams();
         teams.push({
