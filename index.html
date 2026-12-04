@@ -152,16 +152,16 @@
     }
 
     .main-logo {
-      width: 270px;
-      max-width: 78vw;
-      margin-bottom: 24px;
+      width: 250px;
+      max-width: 72vw;
+      margin-bottom: 22px;
       filter: drop-shadow(0 0 18px rgba(64, 220, 234, 0.25));
     }
 
     h1 {
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 800;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       letter-spacing: -0.02em;
     }
     h2 {
@@ -170,38 +170,38 @@
       margin-bottom: 12px;
     }
 
-    /* Поля ввода в стиле макета */
-  .input-wrap {
-  width: 100%;
-  max-width: 310px;
-  position: relative;
-  margin-bottom: 14px;
-}
-input[type="text"], input[type="number"], textarea {
-  width: 100%;
-  background: rgba(15, 15, 15, 0.82);
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
-  border-radius: 99px;
-  padding: 13px 18px;
-  color: #fff;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 500;
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
+    /* Поля ввода */
+    .input-wrap {
+      width: 100%;
+      max-width: 310px;
+      position: relative;
+      margin-bottom: 14px;
+    }
     .input-icon {
       position: absolute;
-      left: 18px;
+      left: 16px;
       top: 50%;
       transform: translateY(-50%);
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       stroke: var(--muted);
       pointer-events: none;
     }
+    input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      background: rgba(15, 15, 15, 0.82);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      border-radius: 99px;
+      padding: 13px 18px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
     .input-wrap.has-icon input {
-      padding-left: 48px;
+      padding-left: 44px;
     }
     input:focus, textarea:focus {
       border-color: var(--cyan);
@@ -211,26 +211,26 @@ input[type="text"], input[type="number"], textarea {
       color: var(--muted);
     }
 
-    /* Кнопки в стиле макета */
-   .btn-primary {
-  width: 100%;
-  max-width: 310px;
-  background: var(--cyan);
-  color: #0F0F0F;
-  border: none;
-  border-radius: 99px;
-  padding: 13px 22px;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  box-shadow: 0 0 24px rgba(64, 220, 234, 0.35);
-  transition: transform 0.12s ease, opacity 0.2s;
-}
+    /* Кнопки */
+    .btn-primary {
+      width: 100%;
+      max-width: 310px;
+      background: var(--cyan);
+      color: #0F0F0F;
+      border: none;
+      border-radius: 99px;
+      padding: 13px 22px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 0 24px rgba(64, 220, 234, 0.35);
+      transition: transform 0.12s ease, opacity 0.2s;
+    }
     .btn-primary:active {
       transform: scale(0.98);
     }
@@ -245,7 +245,7 @@ input[type="text"], input[type="number"], textarea {
       color: #fff;
       border: 1.5px solid rgba(255, 255, 255, 0.45);
       border-radius: 99px;
-      padding: 12px 22px;
+      padding: 11px 20px;
       font-family: inherit;
       font-size: 14px;
       font-weight: 600;
@@ -282,6 +282,10 @@ input[type="text"], input[type="number"], textarea {
       padding: 22px 20px;
       margin-bottom: 16px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+    .card .input-wrap,
+    .card .btn-primary {
+      max-width: 100%;
     }
     .stage-label {
       display: inline-block;
@@ -369,6 +373,7 @@ input[type="text"], input[type="number"], textarea {
       margin-bottom: 16px;
       background: rgba(64, 220, 234, 0.04);
       cursor: pointer;
+      display: block;
     }
     .photo-preview {
       width: 100%;
@@ -383,9 +388,10 @@ input[type="text"], input[type="number"], textarea {
       color: var(--pink);
       font-size: 13px;
       font-weight: 600;
-      margin-top: -6px;
-      margin-bottom: 14px;
+      margin-top: -4px;
+      margin-bottom: 12px;
       text-align: center;
+      max-width: 310px;
     }
     .solved-badge {
       display: inline-block;
@@ -515,6 +521,10 @@ input[type="text"], input[type="number"], textarea {
       width: 100%;
       max-width: 400px;
     }
+    .modal-box .input-wrap,
+    .modal-box .btn-primary {
+      max-width: 100%;
+    }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -550,10 +560,10 @@ input[type="text"], input[type="number"], textarea {
    НАСТРОЙКИ ИГРЫ «ТЕСТ» — МЕНЯТЬ ТЕКСТЫ И КОДЫ ЗДЕСЬ
    ========================================================================== */
 const GAME_CONFIG = {
-  gameCode: 'тест',        // Код запуска игры (в нижнем регистре)
-  adminCode: 'админвэй',   // Код входа в админку (в нижнем регистре)
+  gameCode: 'тест',
+  adminCode: 'админвэй',
   gameTitle: 'Тест',
-  quizPenaltyMinutes: 3,   // Штраф за неверный ответ на 4 этапе (в минутах)
+  quizPenaltyMinutes: 3,
   stages: [
     {
       id: 1,
@@ -613,18 +623,23 @@ let state = loadState();
 let timerInterval = null;
 let html5QrScanner = null;
 
+function hideLoaderSafe() {
+  const loader = document.getElementById('loader');
+  if (loader) loader.classList.add('hidden');
+}
+
 function defaultState() {
   return {
-    mode: 'home',          // 'home' | 'game' | 'finish' | 'admin'
-    started: false,        // true, если игра начата (скрывает кнопку «Обновить данные»)
+    mode: 'home',
+    started: false,
     teamName: '',
     startTime: null,
     finishTime: null,
-    maxUnlockedStage: 1,   // 1..6
-    viewingStage: 1,       // текущий просматриваемый этап
-    solvedStages: {},      // { 2: true, 3: true, ... }
-    wrongQuizOptions: [],  // ['Б', 'В']
-    penalties: [],         // [{ reason: 'Этап 3: неверный ответ (Б)', minutes: 3 }]
+    maxUnlockedStage: 1,
+    viewingStage: 1,
+    solvedStages: {},
+    wrongQuizOptions: [],
+    penalties: [],
     photoCount: 0
   };
 }
@@ -639,7 +654,9 @@ function loadState() {
 }
 
 function saveState() {
-  localStorage.setItem(STATE_KEY, JSON.stringify(state));
+  try {
+    localStorage.setItem(STATE_KEY, JSON.stringify(state));
+  } catch (e) {}
 }
 
 function openPhotoDB() {
@@ -753,17 +770,20 @@ function renderQrCodeInto(container, text, size = 210) {
   container.innerHTML = '';
 
   if (typeof window.QRCode === 'function') {
-    new window.QRCode(container, {
-      text: text,
-      width: size,
-      height: size,
-      colorDark: '#000000',
-      colorLight: '#ffffff',
-      correctLevel: window.QRCode.CorrectLevel ? window.QRCode.CorrectLevel.L : 1
-    });
-  } else {
-    container.innerHTML = `<div style="color:#000;font-size:11px;word-break:break-all;max-width:${size}px;">${escapeHtml(text)}</div>`;
+    try {
+      new window.QRCode(container, {
+        text: text,
+        width: size,
+        height: size,
+        colorDark: '#000000',
+        colorLight: '#ffffff',
+        correctLevel: window.QRCode.CorrectLevel ? window.QRCode.CorrectLevel.L : 1
+      });
+      return;
+    } catch (e) {}
   }
+
+  container.innerHTML = `<div style="color:#000;font-size:11px;word-break:break-all;max-width:${size}px;">${escapeHtml(text)}</div>`;
 }
 
 /* ==========================================================================
@@ -773,29 +793,41 @@ const app = document.getElementById('app');
 const header = document.getElementById('gameHeader');
 
 function render() {
-  stopQrScanner();
+  try {
+    stopQrScanner();
 
-  if (state.mode === 'home') {
+    if (state.mode === 'home') {
+      header.classList.add('hidden');
+      app.className = 'container center-screen';
+      renderHome();
+    } else if (state.mode === 'game') {
+      header.classList.remove('hidden');
+      app.className = 'container';
+      updateHeader();
+      startLiveTimer();
+      renderStage();
+    } else if (state.mode === 'finish') {
+      header.classList.remove('hidden');
+      app.className = 'container';
+      updateHeader(true);
+      stopLiveTimer();
+      renderFinish();
+    } else if (state.mode === 'admin') {
+      header.classList.add('hidden');
+      app.className = 'container';
+      stopLiveTimer();
+      renderAdmin();
+    } else {
+      state.mode = 'home';
+      header.classList.add('hidden');
+      app.className = 'container center-screen';
+      renderHome();
+    }
+  } catch (e) {
+    state = defaultState();
     header.classList.add('hidden');
     app.className = 'container center-screen';
     renderHome();
-  } else if (state.mode === 'game') {
-    header.classList.remove('hidden');
-    app.className = 'container';
-    updateHeader();
-    startLiveTimer();
-    renderStage();
-  } else if (state.mode === 'finish') {
-    header.classList.remove('hidden');
-    app.className = 'container';
-    updateHeader(true);
-    stopLiveTimer();
-    renderFinish();
-  } else if (state.mode === 'admin') {
-    header.classList.add('hidden');
-    app.className = 'container';
-    stopLiveTimer();
-    renderAdmin();
   }
 }
 
@@ -830,7 +862,7 @@ function renderHome() {
       Продолжить <span>→</span>
     </button>
     ${!state.started ? `
-      <div style="margin-top: 20px;">
+      <div style="margin-top: 18px;">
         <button class="btn-outline" id="updateAppBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
@@ -888,8 +920,9 @@ function renderHome() {
 
 /* 2. ЭТАПЫ ИГРЫ */
 function renderStage() {
-  const stageIdx = state.viewingStage - 1;
+  const stageIdx = Math.max(0, Math.min(GAME_CONFIG.stages.length - 1, state.viewingStage - 1));
   const stage = GAME_CONFIG.stages[stageIdx];
+  state.viewingStage = stage.id;
   const isSolved = !!state.solvedStages[stage.id];
   const canGoBack = state.viewingStage > 1;
   const canGoForward = state.viewingStage < state.maxUnlockedStage;
@@ -1086,10 +1119,13 @@ function completeCurrentStage() {
 
 /* 3. ФИНИШНЫЙ ЭКРАН ИГРОКА */
 function renderFinish() {
-  const penaltiesCompact = state.penalties
-  .map(x => `${String(x.reason || '').replace(/[|;]/g, '')}:${Number(x.minutes || 0)}`)
-  .join(';');
-const qrPayload = `W402|${state.teamName}|${Math.floor(rawMs / 1000)}|${penaltiesCompact}`;
+  const rawMs = (state.finishTime || Date.now()) - (state.startTime || Date.now());
+  const penaltyMin = getTotalPenaltyMinutes(state.penalties);
+  const totalMs = rawMs + penaltyMin * 60 * 1000;
+
+  const penaltiesHtml = state.penalties.length
+    ? state.penalties.map(p => `<div style="color:#ff8fb3; font-size:13px; margin-top:4px;">• ${escapeHtml(p.reason)} (+${p.minutes} мин)</div>`).join('')
+    : `<div style="color:var(--cyan); font-size:13px; margin-top:4px;">Штрафов нет</div>`;
 
   app.innerHTML = `
     <div class="card" style="text-align:center;">
@@ -1135,11 +1171,10 @@ const qrPayload = `W402|${state.teamName}|${Math.floor(rawMs / 1000)}|${penaltie
     </div>
   `;
 
-  const qrPayload = JSON.stringify({
-    t: state.teamName,
-    r: Math.floor(rawMs / 1000),
-    p: state.penalties.map(x => ({ r: x.reason, m: x.minutes }))
-  });
+  const penaltiesCompact = state.penalties
+    .map(x => `${String(x.reason || '').replace(/[|;]/g, '')}:${Number(x.minutes || 0)}`)
+    .join(';');
+  const qrPayload = `W402|${state.teamName}|${Math.floor(rawMs / 1000)}|${penaltiesCompact}`;
 
   renderQrCodeInto(document.getElementById('finishQr'), qrPayload, 210);
 
@@ -1183,7 +1218,9 @@ function getAdminTeams() {
 }
 
 function saveAdminTeams(list) {
-  localStorage.setItem(ADMIN_KEY, JSON.stringify(list));
+  try {
+    localStorage.setItem(ADMIN_KEY, JSON.stringify(list));
+  } catch (e) {}
 }
 
 function renderAdmin() {
@@ -1311,62 +1348,60 @@ function renderAdmin() {
 }
 
 function startQrScanner() {
- let parsedTeam = null;
-if (decodedText.startsWith('W402|')) {
-  const parts = decodedText.split('|');
-  const name = (parts[1] || '').trim();
-  const rawSec = Number(parts[2]);
-  const penRaw = parts[3] || '';
-  if (!name || Number.isNaN(rawSec)) throw new Error('Неверный формат');
-  const penalties = penRaw
-    ? penRaw.split(';').filter(Boolean).map(item => {
-        const idx = item.lastIndexOf(':');
-        const reason = idx > -1 ? item.slice(0, idx) : item;
-        const minutes = idx > -1 ? Number(item.slice(idx + 1)) : 0;
-        return { reason: reason || 'Штраф', minutes: Number.isNaN(minutes) ? 0 : minutes };
-      })
-    : [];
-  parsedTeam = { name, rawSec, penalties };
-} else {
-  const data = JSON.parse(decodedText);
-  if (!data.t || typeof data.r !== 'number') throw new Error('Неверный формат');
-  parsedTeam = {
-    name: data.t,
-    rawSec: data.r,
-    penalties: Array.isArray(data.p) ? data.p.map(x => ({ reason: x.r, minutes: Number(x.m) })) : []
-  };
-}
+  const readerEl = document.getElementById('qr-reader');
+  const stopBtn = document.getElementById('stopScanBtn');
+  readerEl.classList.remove('hidden');
+  stopBtn.classList.remove('hidden');
 
-const teams = getAdminTeams();
-teams.push({
-  id: String(Date.now()),
-  name: parsedTeam.name,
-  rawSec: parsedTeam.rawSec,
-  penalties: parsedTeam.penalties
-});
-saveAdminTeams(teams);
-stopQrScanner();
-renderAdmin();
-alert(`Команда «${parsedTeam.name}» добавлена в таблицу!`);
+  if (!window.Html5Qrcode) {
+    alert('Библиотека сканера не загружена. Используйте добавление вручную.');
+    return;
+  }
+
+  stopQrScanner();
   html5QrScanner = new Html5Qrcode('qr-reader');
   html5QrScanner.start(
     { facingMode: 'environment' },
     { fps: 10, qrbox: { width: 220, height: 220 } },
     (decodedText) => {
       try {
-        const data = JSON.parse(decodedText);
-        if (!data.t || typeof data.r !== 'number') throw new Error('Неверный формат');
+        let parsedTeam = null;
+        if (decodedText.startsWith('W402|')) {
+          const parts = decodedText.split('|');
+          const name = (parts[1] || '').trim();
+          const rawSec = Number(parts[2]);
+          const penRaw = parts[3] || '';
+          if (!name || Number.isNaN(rawSec)) throw new Error('Неверный формат');
+          const penalties = penRaw
+            ? penRaw.split(';').filter(Boolean).map(item => {
+                const idx = item.lastIndexOf(':');
+                const reason = idx > -1 ? item.slice(0, idx) : item;
+                const minutes = idx > -1 ? Number(item.slice(idx + 1)) : 0;
+                return { reason: reason || 'Штраф', minutes: Number.isNaN(minutes) ? 0 : minutes };
+              })
+            : [];
+          parsedTeam = { name, rawSec, penalties };
+        } else {
+          const data = JSON.parse(decodedText);
+          if (!data.t || typeof data.r !== 'number') throw new Error('Неверный формат');
+          parsedTeam = {
+            name: data.t,
+            rawSec: data.r,
+            penalties: Array.isArray(data.p) ? data.p.map(x => ({ reason: x.r, minutes: Number(x.m) })) : []
+          };
+        }
+
         const teams = getAdminTeams();
         teams.push({
           id: String(Date.now()),
-          name: data.t,
-          rawSec: data.r,
-          penalties: Array.isArray(data.p) ? data.p.map(x => ({ reason: x.r, minutes: Number(x.m) })) : []
+          name: parsedTeam.name,
+          rawSec: parsedTeam.rawSec,
+          penalties: parsedTeam.penalties
         });
         saveAdminTeams(teams);
         stopQrScanner();
         renderAdmin();
-        alert(`Команда «${data.t}» добавлена в таблицу!`);
+        alert(`Команда «${parsedTeam.name}» добавлена в таблицу!`);
       } catch (e) {
         alert('QR-код не относится к игре WAY402.');
       }
@@ -1572,10 +1607,14 @@ if ('serviceWorker' in navigator) {
 
 window.addEventListener('DOMContentLoaded', () => {
   render();
-  setTimeout(() => {
-    document.getElementById('loader').classList.add('hidden');
-  }, 900);
+  setTimeout(hideLoaderSafe, 900);
 });
+
+window.addEventListener('load', () => {
+  setTimeout(hideLoaderSafe, 1100);
+});
+
+setTimeout(hideLoaderSafe, 2500);
 </script>
 </body>
 </html>
