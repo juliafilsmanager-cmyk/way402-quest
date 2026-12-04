@@ -1,4 +1,4 @@
-const CACHE_NAME = 'way402-test-v3';
+const CACHE_NAME = 'way402-test-v4';
 const ASSETS = [
   './',
   './index.html',
