@@ -1,10 +1,11 @@
-const CACHE_NAME = 'way402-test-v1';
+const CACHE_NAME = 'way402-test-v3';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './bg.jpg',
   './logo.png',
+  './app-icon.png',
   './qrcode.min.js',
   './html5-qrcode.min.js'
 ];
