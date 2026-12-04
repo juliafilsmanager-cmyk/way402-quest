@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>WAY402 — Квест</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./app-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -632,7 +632,6 @@ function saveState() {
   localStorage.setItem(STATE_KEY, JSON.stringify(state));
 }
 
-// IndexedDB для хранения фотографий
 function openPhotoDB() {
   return new Promise((resolve, reject) => {
     const req = indexedDB.open('way402_photos_db', 1);
@@ -677,7 +676,6 @@ async function clearPhotosDB() {
   });
 }
 
-// Сжатие фото перед сохранением в память
 function compressImage(file, maxWidth = 1000, quality = 0.72) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -954,7 +952,6 @@ function renderStage() {
     };
   }
 
-  // Обработчики для активного (непройденного) этапа
   if (!isSolved) {
     if (stage.type === 'team_name') {
       const btn = document.getElementById('submitStageBtn');
@@ -1114,12 +1111,18 @@ async function renderFinish() {
       <div class="stage-label">Фотоотчёт команды</div>
       ${photosHtml}
     </div>
+
+    <div class="card" style="text-align:center; border-color: rgba(240, 9, 86, 0.35);">
+      <div style="font-size:13px; color:#ff8fb3; font-weight:600; margin-bottom:14px; line-height:1.45;">
+        Не нажимайте пока не покажите результат организатору
+      </div>
+      <button class="btn-outline" style="width:100%;" id="finishGameBtn">Завершить игру</button>
+    </div>
   `;
 
-  // Упаковываем данные в компактный JSON для QR-кода
   const qrPayload = JSON.stringify({
     t: state.teamName,
-    r: Math.floor(rawMs / 1000), // время в пути в секундах
+    r: Math.floor(rawMs / 1000),
     p: state.penalties.map(x => ({ r: x.reason, m: x.minutes }))
   });
 
@@ -1133,6 +1136,18 @@ async function renderFinish() {
       correctLevel: QRCode.CorrectLevel.M
     });
   }
+
+  document.getElementById('finishGameBtn').onclick = async () => {
+    if (confirm('Завершить игру и вернуться на главный экран? Убедитесь, что организатор отсканировал ваш QR-код.')) {
+      stopLiveTimer();
+      localStorage.removeItem(STATE_KEY);
+      await clearPhotosDB();
+      state = defaultState();
+      state.mode = 'home';
+      saveState();
+      render();
+    }
+  };
 }
 
 /* 4. АДМИН-ПАНЕЛЬ («АДМИНВЭЙ») */
@@ -1151,7 +1166,6 @@ function saveAdminTeams(list) {
 function renderAdmin() {
   const teams = getAdminTeams();
 
-  // Сортировка от самого быстрого итогового времени к самому долгому
   const sorted = [...teams].sort((a, b) => {
     const totalA = a.rawSec + getTotalPenaltyMinutes(a.penalties) * 60;
     const totalB = b.rawSec + getTotalPenaltyMinutes(b.penalties) * 60;
@@ -1273,7 +1287,6 @@ function renderAdmin() {
   };
 }
 
-// Сканирование QR камерой
 function startQrScanner() {
   const readerEl = document.getElementById('qr-reader');
   const stopBtn = document.getElementById('stopScanBtn');
@@ -1321,7 +1334,6 @@ function stopQrScanner() {
   }
 }
 
-// Модалка редактирования штрафов команды
 window.openPenaltyModal = function(teamId) {
   const teams = getAdminTeams();
   const team = teams.find(t => t.id === teamId);
@@ -1439,7 +1451,6 @@ window.closeModal = function() {
   document.getElementById('modalBackdrop').classList.add('hidden');
 };
 
-// Экспорт в Excel (.xls HTML-таблица — открывается в Excel на телефоне и ПК без проблем с кириллицей)
 function exportToExcel() {
   const teams = getAdminTeams();
   const sorted = [...teams].sort((a, b) => {
