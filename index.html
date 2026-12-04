@@ -1086,13 +1086,10 @@ function completeCurrentStage() {
 
 /* 3. ФИНИШНЫЙ ЭКРАН ИГРОКА */
 function renderFinish() {
-  const rawMs = (state.finishTime || Date.now()) - (state.startTime || Date.now());
-  const penaltyMin = getTotalPenaltyMinutes(state.penalties);
-  const totalMs = rawMs + penaltyMin * 60 * 1000;
-
-  const penaltiesHtml = state.penalties.length
-    ? state.penalties.map(p => `<div style="color:#ff8fb3; font-size:13px; margin-top:4px;">• ${escapeHtml(p.reason)} (+${p.minutes} мин)</div>`).join('')
-    : `<div style="color:var(--cyan); font-size:13px; margin-top:4px;">Штрафов нет</div>`;
+  const penaltiesCompact = state.penalties
+  .map(x => `${String(x.reason || '').replace(/[|;]/g, '')}:${Number(x.minutes || 0)}`)
+  .join(';');
+const qrPayload = `W402|${state.teamName}|${Math.floor(rawMs / 1000)}|${penaltiesCompact}`;
 
   app.innerHTML = `
     <div class="card" style="text-align:center;">
@@ -1314,16 +1311,43 @@ function renderAdmin() {
 }
 
 function startQrScanner() {
-  const readerEl = document.getElementById('qr-reader');
-  const stopBtn = document.getElementById('stopScanBtn');
-  readerEl.classList.remove('hidden');
-  stopBtn.classList.remove('hidden');
+ let parsedTeam = null;
+if (decodedText.startsWith('W402|')) {
+  const parts = decodedText.split('|');
+  const name = (parts[1] || '').trim();
+  const rawSec = Number(parts[2]);
+  const penRaw = parts[3] || '';
+  if (!name || Number.isNaN(rawSec)) throw new Error('Неверный формат');
+  const penalties = penRaw
+    ? penRaw.split(';').filter(Boolean).map(item => {
+        const idx = item.lastIndexOf(':');
+        const reason = idx > -1 ? item.slice(0, idx) : item;
+        const minutes = idx > -1 ? Number(item.slice(idx + 1)) : 0;
+        return { reason: reason || 'Штраф', minutes: Number.isNaN(minutes) ? 0 : minutes };
+      })
+    : [];
+  parsedTeam = { name, rawSec, penalties };
+} else {
+  const data = JSON.parse(decodedText);
+  if (!data.t || typeof data.r !== 'number') throw new Error('Неверный формат');
+  parsedTeam = {
+    name: data.t,
+    rawSec: data.r,
+    penalties: Array.isArray(data.p) ? data.p.map(x => ({ reason: x.r, minutes: Number(x.m) })) : []
+  };
+}
 
-  if (!window.Html5Qrcode) {
-    alert('Библиотека сканера не загружена. Используйте добавление вручную.');
-    return;
-  }
-
+const teams = getAdminTeams();
+teams.push({
+  id: String(Date.now()),
+  name: parsedTeam.name,
+  rawSec: parsedTeam.rawSec,
+  penalties: parsedTeam.penalties
+});
+saveAdminTeams(teams);
+stopQrScanner();
+renderAdmin();
+alert(`Команда «${parsedTeam.name}» добавлена в таблицу!`);
   html5QrScanner = new Html5Qrcode('qr-reader');
   html5QrScanner.start(
     { facingMode: 'environment' },
